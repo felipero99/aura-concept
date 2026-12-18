@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aura Concept · Boutique de lujo y regalos</title>
+<meta name="description" content="Aura Concept: prendas y accesorios de Calvin Klein, Tommy Hilfiger, Levi's, adidas, Nike, Guess, Nautica, GAP y H&M. Pide por WhatsApp al 323 211 5094.">
+<meta name="theme-color" content="#2E1747">
+<meta property="og:title" content="Aura Concept · Boutique de lujo y regalos">
+<meta property="og:description" content="21 piezas de marca seleccionadas. Pide por WhatsApp.">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ivory:#F7F2E8; --paper:#FCFAF5; --sand:#EFE7D8;
+  --ink:#1D1A22; --muted:#6F6878; --line:#E3DACA;
+  --violet:#4B2472; --violet-deep:#2B1543; --violet-ink:#1E0F30;
+  --gold:#A9834A; --gold-soft:#D8C29A;
+  --serif:"Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans:"Jost", "Segoe UI", system-ui, sans-serif;
+  --radius:4px; --wrap:1240px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{font-family:var(--sans);font-weight:400;color:var(--ink);background:var(--ivory);line-height:1.6;-webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:500}
+.serif{font-family:var(--serif)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ---------- Top bar & header ---------- */
+.topbar{background:var(--violet-ink);color:#E9DDF5;font-size:.78rem;letter-spacing:.06em}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;gap:16px}
+.topbar a{color:var(--gold-soft)}
+.topbar .hide-sm{opacity:.85}
+header.site{position:sticky;top:0;z-index:40;background:rgba(247,242,232,.94);backdrop-filter:saturate(140%) blur(8px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:78px;gap:24px}
+.brand{display:flex;align-items:center;gap:14px}
+.brand img{width:52px;height:52px}
+.brand b{display:block;font-family:var(--serif);font-size:1.55rem;font-weight:600;letter-spacing:.04em;line-height:1}
+.brand small{display:block;font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+nav.main{display:flex;gap:34px;font-size:.84rem;letter-spacing:.12em;text-transform:uppercase}
+nav.main a{position:relative;padding:6px 0}
+nav.main a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--violet);transition:right .3s}
+nav.main a:hover::after{right:0}
+.bag-btn{display:flex;align-items:center;gap:10px;border:1px solid var(--ink);padding:10px 18px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;transition:background .2s,color .2s}
+.bag-btn:hover{background:var(--ink);color:var(--paper)}
+.bag-btn .count{min-width:22px;height:22px;border-radius:11px;background:var(--violet);color:#fff;font-size:.72rem;display:grid;place-items:center;letter-spacing:0;padding:0 6px}
+.bag-btn svg{width:18px;height:18px}
+
+/* ---------- Hero ---------- */
+.hero{padding:72px 0 88px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:64px;align-items:center}
+.hero h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.8rem,5.6vw,5rem);line-height:1.02;letter-spacing:-.01em;margin:18px 0 24px}
+.hero h1 em{font-style:italic;font-weight:500;color:var(--violet)}
+.hero p.lead{font-size:1.08rem;color:var(--muted);max-width:30em;font-weight:300}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:16px 30px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;border:1px solid transparent;transition:all .25s;border-radius:var(--radius)}
+.btn svg{width:18px;height:18px}
+.btn-primary{background:var(--violet);color:#fff}
+.btn-primary:hover{background:var(--violet-deep)}
+.btn-ghost{border-color:var(--ink)}
+.btn-ghost:hover{background:var(--ink);color:var(--paper)}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-gold:hover{background:#8F6C37}
+.facts{display:flex;gap:44px;margin-top:52px;padding-top:28px;border-top:1px solid var(--line)}
+.facts div b{display:block;font-family:var(--serif);font-size:2.2rem;font-weight:600;line-height:1}
+.facts div span{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.hero-art{position:relative;height:600px}
+.arch{position:absolute;right:0;top:0;width:78%;height:100%;border-radius:999px 999px 6px 6px;overflow:hidden;background:var(--sand)}
+.arch img{width:100%;height:100%;object-fit:cover}
+.arch-line{position:absolute;right:-14px;top:14px;width:78%;height:100%;border:1px solid var(--gold);border-radius:999px 999px 6px 6px;pointer-events:none}
+.float-card{position:absolute;left:0;bottom:46px;width:250px;background:var(--paper);box-shadow:0 24px 50px -20px rgba(43,21,67,.35);padding:14px;border-radius:var(--radius);cursor:pointer;transition:transform .3s}
+.float-card:hover{transform:translateY(-4px)}
+.float-card img{aspect-ratio:1;object-fit:cover;width:100%;border-radius:2px}
+.float-card .fc-meta{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;gap:8px}
+.float-card .fc-meta b{font-family:var(--serif);font-size:1.2rem;font-weight:600;line-height:1.1}
+.float-card .fc-meta span{font-size:.9rem;color:var(--violet);font-weight:500;white-space:nowrap}
+.seal{position:absolute;left:12%;top:26px;width:118px;height:118px;filter:drop-shadow(0 14px 22px rgba(43,21,67,.25))}
+
+/* ---------- Brand strip ---------- */
+.brands{background:var(--violet-deep);color:#EFE6F8;overflow:hidden;border-top:1px solid var(--violet-ink);border-bottom:1px solid var(--violet-ink)}
+.brands .track{display:flex;gap:64px;white-space:nowrap;padding:22px 0;animation:marquee 38s linear infinite;width:max-content}
+.brands span{font-family:var(--serif);font-size:1.6rem;font-style:italic;letter-spacing:.02em;display:flex;align-items:center;gap:64px}
+.brands span::after{content:"";width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ---------- Section heads ---------- */
+section.block{padding:96px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:44px}
+.head h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,3.6vw,3.1rem);line-height:1.05;margin-top:10px}
+.head p{color:var(--muted);max-width:28em;font-weight:300}
+
+/* ---------- Categories ---------- */
+.cats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.cat{position:relative;display:block;width:100%;aspect-ratio:3/4;overflow:hidden;border-radius:var(--radius);background:var(--sand);text-align:left}
+.cat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.cat:hover img{transform:scale(1.06)}
+.cat::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(30,15,48,0) 45%,rgba(30,15,48,.78) 100%)}
+.cat .lbl{position:absolute;left:22px;right:22px;bottom:20px;z-index:1;color:#fff;display:flex;justify-content:space-between;align-items:flex-end}
+.cat .lbl b{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1}
+.cat .lbl span{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.85}
+
+/* ---------- Shop toolbar ---------- */
+#coleccion{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toolbar{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:40px;position:sticky;top:78px;background:var(--paper);z-index:20}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:9px 18px;border:1px solid var(--line);border-radius:999px;font-size:.82rem;letter-spacing:.04em;transition:all .2s;background:transparent}
+.chip sup{font-size:.68rem;color:var(--muted);margin-left:3px}
+.chip:hover{border-color:var(--ink)}
+.chip.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.chip.on sup{color:var(--gold-soft)}
+.tools-r{display:flex;gap:12px;align-items:center}
+.search{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--ink);padding:6px 2px;width:220px}
+.search svg{width:16px;height:16px;flex:none;color:var(--muted)}
+.search input{border:0;background:transparent;outline:none;width:100%;font-size:.9rem}
+.sort{border:1px solid var(--line);background:transparent;padding:9px 12px;font-size:.84rem;border-radius:var(--radius)}
+
+/* ---------- Product grid ---------- */
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:44px 26px}
+.card{display:flex;flex-direction:column;animation:rise .5s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.card .media{position:relative;aspect-ratio:1;overflow:hidden;background:#F1ECE3;border-radius:var(--radius);cursor:pointer}
+.card .media img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.card:hover .media img{transform:scale(1.045)}
+.badge{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:2px}
+.badge.v{background:var(--violet);color:#fff}
+.quick{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(252,250,245,.96);padding:12px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;transform:translateY(130%);transition:transform .35s;border-radius:2px}
+.card:hover .quick,.card .media:focus-visible .quick{transform:none}
+.card .meta{padding-top:16px;display:flex;flex-direction:column;flex:1}
+.card .row1{display:flex;justify-content:space-between;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.card .row1 .brandname{color:var(--gold);font-weight:500}
+.card h3{font-family:var(--serif);font-size:1.4rem;font-weight:600;line-height:1.15;margin:6px 0 6px;cursor:pointer}
+.card p.short{font-size:.88rem;color:var(--muted);font-weight:300;line-height:1.5;flex:1}
+.card .sizes{display:flex;flex-wrap:wrap;gap:5px;margin:12px 0 14px}
+.card .sizes span{font-size:.7rem;border:1px solid var(--line);padding:2px 8px;border-radius:2px;color:var(--ink)}
+.card .buy{display:flex;align-items:center;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.price{font-family:var(--serif);font-size:1.45rem;font-weight:700;color:var(--violet-deep);letter-spacing:.01em}
+.add{display:inline-flex;align-items:center;gap:8px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;padding:10px 14px;border:1px solid var(--violet);color:var(--violet);border-radius:var(--radius);transition:all .2s;font-weight:500}
+.add:hover{background:var(--violet);color:#fff}
+.add svg{width:14px;height:14px}
+.empty{grid-column:1/-1;text-align:center;padding:60px 0;color:var(--muted)}
+
+/* ---------- Steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.step{padding:36px 36px 8px 0}
+.step+.step{padding-left:36px;border-left:1px solid var(--line)}
+.step .n{font-family:var(--serif);font-size:3.4rem;font-weight:500;color:var(--gold);line-height:1}
+.step h3{font-family:var(--serif);font-size:1.6rem;font-weight:600;margin:14px 0 8px}
+.step p{color:var(--muted);font-weight:300}
+
+/* ---------- Gift band ---------- */
+.gift{background:var(--violet-deep);color:#F1E9F9;position:relative;overflow:hidden}
+.gift .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-top:90px;padding-bottom:90px}
+.gift h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.2rem,4vw,3.4rem);line-height:1.05;margin:14px 0 18px;color:#fff}
+.gift h2 em{color:var(--gold-soft);font-weight:500}
+.gift p{color:#CDBEDD;font-weight:300;max-width:32em}
+.gift .pics{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.gift .pics img{aspect-ratio:4/5;object-fit:cover;border-radius:var(--radius)}
+.gift .pics img:nth-child(2){margin-top:48px}
+
+/* ---------- Footer ---------- */
+footer{background:var(--violet-ink);color:#BFB2CF;font-size:.9rem}
+footer .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:48px;padding-top:70px;padding-bottom:50px}
+footer h4{font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold-soft);font-weight:500;margin-bottom:16px}
+footer li{list-style:none;margin-bottom:8px}
+footer a:hover{color:#fff}
+footer .f-brand{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+footer .f-brand img{width:72px;height:72px}
+footer .f-brand b{font-family:var(--serif);font-size:1.8rem;color:#fff;font-weight:600;display:block;line-height:1}
+.legal{border-top:1px solid rgba(255,255,255,.08)}
+.legal .wrap{display:flex;justify-content:space-between;padding-top:20px;padding-bottom:20px;font-size:.76rem;letter-spacing:.06em;grid-template-columns:none}
+
+/* ---------- Floating WhatsApp ---------- */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:45;display:flex;align-items:center;gap:10px;background:#1F8F55;color:#fff;padding:14px 20px 14px 16px;border-radius:999px;box-shadow:0 16px 32px -12px rgba(0,0,0,.4);font-size:.82rem;letter-spacing:.06em;font-weight:500;transition:transform .2s}
+.wa-float:hover{transform:translateY(-2px)}
+.wa-float svg{width:22px;height:22px}
+
+/* ---------- Overlays ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,10,32,.55);opacity:0;pointer-events:none;transition:opacity .3s;z-index:60}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(440px,100%);background:var(--paper);z-index:70;transform:translateX(100%);transition:transform .4s cubic-bezier(.2,.7,.2,1);display:flex;flex-direction:column}
+.drawer.show{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:24px 28px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-family:var(--serif);font-size:1.7rem;font-weight:600}
+.x{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:background .2s}
+.x:hover{background:var(--sand)}
+.x svg{width:20px;height:20px}
+.lines{flex:1;overflow:auto;padding:8px 28px}
+.line{display:grid;grid-template-columns:76px 1fr auto;gap:16px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}
+.line img{width:76px;height:76px;object-fit:cover;border-radius:2px}
+.line b{font-family:var(--serif);font-size:1.15rem;font-weight:600;line-height:1.15;display:block}
+.line small{color:var(--muted);font-size:.78rem;letter-spacing:.04em}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:8px;border-radius:2px}
+.qty button{width:28px;height:28px}
+.qty span{min-width:24px;text-align:center;font-size:.85rem}
+.line .lp{text-align:right;font-weight:500;font-size:.95rem}
+.line .rm{font-size:.72rem;color:var(--muted);text-decoration:underline;margin-top:8px;display:block;margin-left:auto}
+.drawer footer{background:var(--paper);color:var(--ink);padding:22px 28px 28px;border-top:1px solid var(--line);font-size:1rem}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.total b{font-family:var(--serif);font-size:1.9rem;font-weight:700;color:var(--violet-deep)}
+.note{font-size:.8rem;color:var(--muted);margin-bottom:18px}
+.drawer .btn{width:100%}
+.drawer .empty-bag{padding:60px 0;text-align:center;color:var(--muted)}
+
+.modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:24px;pointer-events:none}
+.modal .box{background:var(--paper);width:min(980px,100%);max-height:calc(100vh - 48px);overflow:auto;display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(20px) scale(.98);transition:all .3s;border-radius:var(--radius);position:relative}
+.modal.show{pointer-events:auto}
+.modal.show .box{opacity:1;transform:none}
+.modal .pic{background:#F1ECE3}
+.modal .pic img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.modal .info{padding:44px 40px 36px;display:flex;flex-direction:column}
+.modal .x{position:absolute;right:12px;top:12px;background:var(--paper)}
+.modal h2{font-family:var(--serif);font-size:2.3rem;font-weight:600;line-height:1.05;margin:10px 0 12px}
+.modal .price{font-size:1.9rem}
+.modal p.desc{color:#4A4452;font-weight:300;margin:18px 0}
+.modal ul.det{list-style:none;border-top:1px solid var(--line);margin-bottom:22px}
+.modal ul.det li{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.modal ul.det li span:first-child{color:var(--muted);letter-spacing:.12em;text-transform:uppercase;font-size:.72rem}
+.size-pick{margin-bottom:22px}
+.size-pick .lab{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:10px;display:block}
+.size-pick .opts{display:flex;flex-wrap:wrap;gap:8px}
+.size-pick button{min-width:48px;padding:10px 12px;border:1px solid var(--line);font-size:.85rem;border-radius:2px;transition:all .15s}
+.size-pick button:hover{border-color:var(--ink)}
+.size-pick button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.size-pick .warn{color:#A2352B;font-size:.8rem;margin-top:8px;display:none}
+.modal .acts{display:grid;gap:10px;margin-top:auto}
+.btn-wa{background:#1F8F55;color:#fff}
+.btn-wa:hover{background:#17744A}
+
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,160px);visibility:hidden;background:var(--ink);color:var(--paper);padding:14px 22px;border-radius:var(--radius);font-size:.88rem;z-index:90;transition:transform .35s,visibility .35s;display:flex;gap:14px;align-items:center;white-space:nowrap;max-width:calc(100vw - 32px)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast button{color:var(--gold-soft);text-decoration:underline;font-size:.82rem}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  nav.main{gap:22px}
+}
+@media (max-width:880px){
+  nav.main{display:none}
+  .hero .wrap,.gift .wrap{grid-template-columns:1fr;gap:48px}
+  .hero-art{height:480px}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,1fr);gap:36px 16px}
+  .steps{grid-template-columns:1fr}
+  .step,.step+.step{padding:28px 0 4px;border-left:0;border-top:1px solid var(--line)}
+  footer .wrap{grid-template-columns:1fr}
+  .modal .box{grid-template-columns:1fr}
+  .modal .info{padding:28px 24px}
+  .head{flex-direction:column;align-items:flex-start}
+  .toolbar{position:static}
+  .tools-r{width:100%}
+  .search{flex:1;width:auto}
+}
+@media (max-width:560px){
+  .wrap{padding:0 18px}
+  .topbar .hide-sm{display:none}
+  .topbar .wrap{justify-content:center}
+  .brand small{display:none}
+  .bag-btn .lbl-txt{display:none}
+  .hero{padding:40px 0 64px}
+  .hero-art{height:400px}
+  .float-card{width:180px;bottom:20px;padding:10px}
+  .seal{width:84px;height:84px}
+  .facts{gap:26px}
+  .facts div b{font-size:1.8rem}
+  section.block{padding:70px 0}
+  .card h3{font-size:1.18rem}
+  .card .row1 span:last-child{display:none}
+  .toast{white-space:normal;bottom:90px}
+  .card p.short{display:none}
+  .price{font-size:1.2rem}
+  .card .buy{flex-direction:column;align-items:stretch}
+  .add{justify-content:center}
+  .wa-float .wa-txt{display:none}
+  .wa-float{padding:15px}
+  .legal .wrap{flex-direction:column;gap:6px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <span>Pedidos y asesoría por WhatsApp · <a href="https://wa.me/573232115094" target="_blank" rel="noopener">323 211 5094</a></span>
+    <span class="hide-sm">Edición diciembre 2026 · 21 piezas seleccionadas</span>
+  </div>
+</div>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Aura Concept, inicio">
+      <img src="img/logo.png" alt="" width="52" height="52">
+      <span><b>Aura Concept</b><small>Boutique de luxe et cadeaux</small></span>
+    </a>
+    <nav class="main" aria-label="Principal">
+      <a href="#coleccion">Colección</a>
+      <a href="#categorias">Categorías</a>
+      <a href="#como-comprar">Cómo comprar</a>
+      <a href="#contacto">Contacto</a>
+    </nav>
+    <button class="bag-btn" id="openBag" aria-label="Abrir tu pedido">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1.2 12.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      <span class="lbl-txt">Tu pedido</span>
+      <span class="count" id="bagCount">0</span>
+    </button>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Boutique de lujo &amp; regalos</span>
+      <h1>Piezas de marca, <em>elegidas una a una.</em></h1>
+      <p class="lead">Calvin Klein, Tommy Hilfiger, Levi's, adidas, Nike, Guess y más. Pocas unidades por talla: separa la tuya y te confirmamos disponibilidad por WhatsApp.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#coleccion">Ver la colección</a>
+        <a class="btn btn-ghost" href="https://wa.me/573232115094?text=Hola%20Aura%20Concept%2C%20quiero%20asesor%C3%ADa%20con%20una%20compra." target="_blank" rel="noopener">Hablar con un asesor</a>
+      </div>
+      <div class="facts">
+        <div><b>21</b><span>Piezas</span></div>
+        <div><b>9</b><span>Marcas</span></div>
+        <div><b>XS–XL</b><span>Tallas</span></div>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="arch-line"></div>
+      <div class="arch"><img src="img/productos/p18.jpg" alt="Chaqueta Levi's Sherpa Trucker sobre madera" fetchpriority="high"></div>
+      <img class="seal" src="img/logo.png" alt="" width="118" height="118">
+      <div class="float-card" data-open="1" role="button" tabindex="0" aria-label="Ver bolso Calvin Klein">
+        <img src="img/productos/p01.jpg" alt="Bolso Calvin Klein color coñac">
+        <div class="fc-meta"><b>Bolso Calvin Klein</b><span>$450.000</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="brands" aria-label="Marcas disponibles">
+  <div class="track" id="brandTrack"></div>
+</div>
+
+<section class="block" id="categorias">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Compra por categoría</span><h2>Encuentra lo tuyo</h2></div>
+      <p>Abrigo para el frío, básicos que combinan con todo y accesorios que hacen el look.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="block" id="coleccion">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Colección completa</span><h2>Toda la tienda</h2></div>
+      <p>Precios en pesos colombianos. Toca cualquier prenda para ver detalles, elegir talla y agregarla a tu pedido.</p>
+    </div>
+    <div class="toolbar">
+      <div class="chips" id="chips" role="tablist" aria-label="Filtrar por categoría"></div>
+      <div class="tools-r">
+        <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Buscar</span><input id="q" type="search" placeholder="Buscar marca o prenda"></label>
+        <label><span class="sr">Ordenar</span>
+          <select class="sort" id="sort">
+            <option value="ref">Orden del catálogo</option>
+            <option value="asc">Precio: menor a mayor</option>
+            <option value="desc">Precio: mayor a menor</option>
+          </select>
+        </label>
+      </div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="block" id="como-comprar">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="eyebrow">Así de simple</span><h2>Cómo comprar</h2></div>
+      <p>Sin registros ni formularios: tu pedido llega directo a nuestro WhatsApp.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3>Elige tus piezas</h3><p>Agrega las prendas que te gusten y selecciona la talla. Puedes combinar varias en un mismo pedido.</p></div>
+      <div class="step"><div class="n">02</div><h3>Envía tu pedido</h3><p>Con un toque se abre WhatsApp con el resumen listo: referencias, tallas y total.</p></div>
+      <div class="step"><div class="n">03</div><h3>Confirmamos y entregamos</h3><p>Te confirmamos disponibilidad y acordamos contigo forma de pago y entrega.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="gift">
+  <div class="wrap">
+    <div>
+      <span class="eyebrow">Cadeaux · Regalos</span>
+      <h2>¿Es para alguien especial? <em>Te ayudamos a acertar.</em></h2>
+      <p>Cuéntanos para quién es y su estilo, y te recomendamos la pieza y la talla. Un buen regalo de marca se recuerda mucho más que la ocasión.</p>
+      <div class="cta-row"><a class="btn btn-gold" href="https://wa.me/573232115094?text=Hola%20Aura%20Concept%2C%20estoy%20buscando%20un%20regalo." target="_blank" rel="noopener">Pedir recomendación</a></div>
+    </div>
+    <div class="pics">
+      <img src="img/productos/p11.jpg" alt="Blusa Guess con estampado barroco dorado" loading="lazy">
+      <img src="img/productos/p21.jpg" alt="Tenis Tommy Hilfiger en tonos pastel" loading="lazy">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer id="contacto">
+  <div class="wrap">
+    <div>
+      <div class="f-brand"><img src="img/logo.png" alt="" loading="lazy"><div><b>Aura Concept</b><span>Boutique de luxe et cadeaux</span></div></div>
+      <p>Moda de marca seleccionada para ti y para regalar. Atención personalizada por WhatsApp.</p>
+    </div>
+    <div>
+      <h4>Contacto</h4>
+      <ul>
+        <li><a href="https://wa.me/573232115094" target="_blank" rel="noopener">WhatsApp · 323 211 5094</a></li>
+        <li><a href="tel:+573232115094">Llamar · 323 211 5094</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Colección</h4>
+      <ul id="footCats"></ul>
+    </div>
+  </div>
+  <div class="legal"><div class="wrap"><span>© 2026 Aura Concept</span><span>Precios en COP · Disponibilidad sujeta a confirmación</span></div></div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/573232115094" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.2l-4.7 1.3Z"/><path d="M9 8.8c.2-.5.5-.6.8-.6h.5c.2 0 .4.1.5.4l.6 1.4c.1.2 0 .5-.1.6l-.5.6c.6 1.1 1.4 1.9 2.5 2.5l.6-.5c.2-.1.4-.2.6-.1l1.4.6c.3.1.4.3.4.5v.5c0 .3-.2.6-.6.8-.6.3-1.4.4-2.4 0-2-.8-3.6-2.4-4.4-4.4-.3-.9-.2-1.7.1-2.3Z"/></svg>
+  <span class="wa-txt">¿Te ayudamos?</span>
+</a>
+
+<div class="scrim" id="scrim"></div>
+
+<aside class="drawer" id="drawer" aria-label="Tu pedido" aria-hidden="true">
+  <header>
+    <h3>Tu pedido</h3>
+    <button class="x" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </header>
+  <div class="lines" id="lines"></div>
+  <footer id="bagFoot">
+    <div class="total"><span>Total</span><b id="bagTotal">$0</b></div>
+    <p class="note">El pago y la entrega se coordinan por WhatsApp al confirmar disponibilidad.</p>
+    <button class="btn btn-wa" id="sendOrder">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.2l-4.7 1.3Z"/></svg>
+      Enviar pedido por WhatsApp
+    </button>
+  </footer>
+</aside>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+  <div class="box" id="mBox"></div>
+</div>
+
+<div class="toast" id="toast" role="status"><span id="toastMsg"></span><button id="toastView">Ver pedido</button></div>
+
+<script>
+const WA = "573232115094";
+const ALL = ["XS","S","M","L","XL"];
+const P = [
+ {id:1, cat:"Bolsos", brand:"Calvin Klein", name:"Bolso tote Calvin Klein", price:450000, sizes:["Única"],
+  short:"Tote estructurado en tono coñac, doble asa y correa para llevar cruzado.",
+  desc:"Un bolso que eleva cualquier look. Silueta estructurada con acabado granulado en tono coñac, doble asa de mano, herrajes metálicos y correa larga para llevarlo al hombro o cruzado. Espacio para lo esencial del día y una presencia que se nota en la oficina, en una cena o de viaje.",
+  color:"Coñac"},
+ {id:2, cat:"Buzos", brand:"Tommy Hilfiger", name:"Suéter medio cierre azul marino", price:200000, sizes:["XL"],
+  short:"Punto fino azul marino con cuello alto, medio cierre y bandera bordada.",
+  desc:"El suéter que funciona en todas partes: tejido de punto azul marino, cuello alto con medio cierre y la bandera Tommy Hilfiger bordada al pecho. Llévalo sobre una camiseta el fin de semana o sobre camisa para la oficina.",
+  color:"Azul marino"},
+ {id:3, cat:"Buzos", brand:"Tommy Hilfiger", name:"Buzo cuello redondo gris", price:300000, sizes:["L"],
+  short:"Felpa gris jaspeado con logo Tommy Hilfiger bordado al pecho.",
+  desc:"Comodidad con firma. Buzo de cuello redondo en gris jaspeado, puños y bajo en rib y logo Tommy Hilfiger bordado en el pecho. Un básico de calidad que combina con jean, jogger o chino.",
+  color:"Gris jaspeado"},
+ {id:4, cat:"Buzos", brand:"GAP", name:"Hoodie GAP Original", price:130000, sizes:["XS","S","M","L","XL"],
+  short:"La sudadera icónica: capucha, bolsillo canguro y logo GAP Original.",
+  desc:"La sudadera con capucha que nunca pasa de moda. Gris jaspeado, logo GAP Original en el frente, capucha con cordón ajustable y bolsillo canguro. Disponible en todas las tallas, ideal para regalar sin miedo a fallar.",
+  color:"Gris jaspeado"},
+ {id:5, cat:"Buzos", brand:"adidas", name:"Buzo adidas Originals mujer", price:300000, sizes:["S"],
+  short:"Vinotinto con Trefoil, textura acanalada y franja con el lema de la marca.",
+  desc:"Estilo deportivo con actitud. Buzo color vinotinto con el Trefoil de adidas Originals en el frente, tejido con textura acanalada y franja inferior con el lema de la marca. Silueta amplia que luce con leggings, jean o falda.",
+  color:"Vinotinto"},
+ {id:6, cat:"Camisetas", brand:"Levi's", name:"Camiseta Levi's negra", price:100000, sizes:ALL,
+  short:"Negra con logo oval Levi's tono sobre tono. Minimalista y versátil.",
+  desc:"La base de cualquier clóset. Camiseta negra de corte clásico con el logo oval de Levi's en tono sobre tono. Sobria, fácil de combinar y perfecta para llevar sola o bajo una chaqueta.",
+  color:"Negro"},
+ {id:7, cat:"Camisetas", brand:"Levi's", name:"Camiseta Levi's mujer azul cielo", price:100000, sizes:ALL,
+  short:"Azul cielo con ribetes blancos y gráfico Levi Strauss al frente.",
+  desc:"Fresca y femenina. Camiseta azul cielo con ribetes blancos en cuello y mangas y gráfico Levi Strauss estampado al frente. Un toque de color para jeans, shorts o faldas.",
+  color:"Azul cielo"},
+ {id:8, cat:"Camisetas", brand:"Levi's", name:"Camiseta Levi's roja", price:100000, sizes:ALL,
+  short:"Rojo ladrillo con logo Levi's bordado en el mismo tono.",
+  desc:"Discreta, pero con carácter. Camiseta rojo ladrillo con el logo Levi's bordado tono sobre tono. Un color que favorece y se combina fácil con denim, negro o beige.",
+  color:"Rojo ladrillo"},
+ {id:9, cat:"Camisetas", brand:"Levi's", name:"Camiseta Levi's beige", price:100000, sizes:ALL,
+  short:"Tono crudo con emblema Levi's en relieve. Neutra y elegante.",
+  desc:"El neutro perfecto. Camiseta en tono crudo con el emblema de Levi's en relieve sobre el pecho. Limpia, elegante y lista para combinar con cualquier color.",
+  color:"Beige / crudo"},
+ {id:10, cat:"Camisetas", brand:"Levi's", name:"Camiseta Levi's azul índigo", price:100000, sizes:ALL,
+  short:"Azul índigo con el clásico logo oval de Levi's al pecho.",
+  desc:"El clásico de la marca. Camiseta azul índigo con el logo oval de Levi's en el pecho. Corte cómodo para el día a día, que nunca pasa de moda.",
+  color:"Azul índigo"},
+ {id:11, cat:"Camisetas", brand:"Guess", name:"Blusa Guess estampado barroco", price:130000, sizes:["M"],
+  short:"Estampado barroco dorado, escote en V con nudo y manga larga.",
+  desc:"Una pieza protagonista. Blusa Guess con estampado barroco en dorado, negro y blanco, escote en V con nudo frontal y manga larga. Ideal para una noche de salida o para darle glamour a un jean negro.",
+  color:"Dorado / negro"},
+ {id:12, cat:"Camisetas", brand:"Tommy Hilfiger", name:"Camiseta Tommy Hilfiger unisex", price:140000, sizes:["L"],
+  short:"Bloques azul claro, blanco y marino con logo Tommy arqueado.",
+  desc:"Diseño de bloques de color en azul claro, blanco y azul marino con el logo Tommy arqueado al pecho. Corte unisex: perfecta para él, para ella o para llevar a juego.",
+  color:"Azul claro / blanco / marino"},
+ {id:13, cat:"Camisetas", brand:"Nike", name:"Polo Nike Dri-FIT", price:150000, sizes:["M"],
+  short:"Naranja con cuello gris y tecnología Dri-FIT que ayuda a mantenerte seco.",
+  desc:"Rendimiento con estilo. Polo Nike en naranja intenso con cuello gris y tecnología Dri-FIT, que ayuda a alejar la humedad del cuerpo. Ideal para golf, tenis o un look casual con energía.",
+  color:"Naranja"},
+ {id:14, cat:"Chaquetas", brand:"Levi's", name:"Chaleco acolchado Levi's", price:400000, sizes:["XS"],
+  short:"Denim claro acolchado, cuello alto y costuras estilo western.",
+  desc:"Abrigo sin peso. Chaleco acolchado en azul denim claro, con cuello alto, cierre frontal y costuras estilo western. Suma estilo a un suéter o a una camisa de manga larga.",
+  color:"Azul denim claro"},
+ {id:15, cat:"Chaquetas", brand:"Nautica", name:"Chaqueta acolchada Nautica", price:350000, sizes:["M"],
+  short:"Azul marino con forro rojo en contraste y cuello alto.",
+  desc:"Lista para el frío y para viajar. Chaqueta acolchada azul marino con forro rojo en contraste, cuello alto, cierre frontal y bolsillo con cremallera. Un abrigo urbano con el sello marinero de Nautica.",
+  color:"Azul marino"},
+ {id:16, cat:"Chaquetas", brand:"Tommy Hilfiger", name:"Chaqueta Tommy Hilfiger con capota", price:450000, sizes:["XL"],
+  short:"Acolchada, largo medio y capota con ribete peludo.",
+  desc:"Pensada para frío de verdad. Chaqueta acolchada azul marino de largo medio, con capota y ribete peludo, cierre frontal y bandera Tommy Hilfiger en la manga. Abriga sin perder la silueta.",
+  color:"Azul marino"},
+ {id:17, cat:"Chaquetas", brand:"Levi's", name:"Levi's Sherpa Trucker niños", price:400000, sizes:["XS"], kids:true,
+  short:"La chaqueta de jean icónica con forro sherpa, versión infantil unisex.",
+  desc:"La icónica chaqueta de jean Levi's, ahora para los más pequeños. Denim azul con cuello y forro tipo sherpa que abriga, botones metálicos y bolsillos al pecho. Diseño unisex para niña o niño.",
+  color:"Azul denim"},
+ {id:18, cat:"Chaquetas", brand:"Levi's", name:"Levi's Sherpa Trucker clásica", price:400000, sizes:["XL"],
+  short:"Denim de lavado medio con cuello y forro sherpa. Un clásico.",
+  desc:"La chaqueta de jean más reconocida de Levi's. Denim azul de lavado medio, cuello y forro sherpa, botones metálicos y bolsillos con solapa. Un clásico que se lleva por años y mejora con cada uso.",
+  color:"Azul denim"},
+ {id:19, cat:"Chaquetas", brand:"H&M", name:"Chaqueta H&M efecto cuero", price:50000, sizes:["M"], deal:true,
+  short:"Bomber negra efecto cuero con cierre dorado y puños elásticos.",
+  desc:"El toque rockero a precio de oportunidad. Chaqueta tipo bomber negra con efecto cuero, cierre frontal dorado y puños elásticos. Perfecta sobre una camiseta básica o un vestido.",
+  color:"Negro"},
+ {id:20, cat:"Chaquetas", brand:"Tommy Hilfiger", name:"Chaqueta Tommy Hilfiger niño", price:350000, sizes:["L"], kids:true,
+  short:"Acolchada color arena con capota y logo en la manga.",
+  desc:"Calidez y estilo para los más pequeños. Chaqueta acolchada color arena con capota, cierre frontal y el logo Tommy Hilfiger en la manga. Talla L infantil.",
+  color:"Arena"},
+ {id:21, cat:"Tenis", brand:"Tommy Hilfiger", name:"Tenis Tommy Hilfiger Leather", price:400000, sizes:["37"],
+  short:"Blanco, beige y verde menta con monograma TH. Estilo running retro.",
+  desc:"Comodidad que se ve bien. Tenis de mujer en blanco, beige y verde menta con el monograma TH al costado, suela con perfil running retro y cordones blancos. Combinan con jean, joggers o vestidos.",
+  color:"Blanco / beige / menta"}
+];
+
+const CATS = ["Todo","Camisetas","Buzos","Chaquetas","Bolsos","Tenis"];
+const fmt = n => "$" + n.toLocaleString("es-CO");
+const ref = id => String(id).padStart(4,"0");
+const img = p => `img/productos/p${String(p.id).padStart(2,"0")}.jpg`;
+const $ = s => document.querySelector(s);
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* Brands marquee */
+const brandNames = [...new Set(P.map(p=>p.brand))];
+$("#brandTrack").innerHTML = [...brandNames,...brandNames].map(b=>`<span>${esc(b)}</span>`).join("");
+
+/* Category tiles */
+const tiles = [["Chaquetas",15],["Buzos",3],["Camisetas",6],["Bolsos",1]];
+$("#cats").innerHTML = tiles.map(([c,i])=>{
+  const n = P.filter(p=>p.cat===c).length;
+  return `<button class="cat" data-cat="${c}"><img src="img/productos/p${String(i).padStart(2,"0")}.jpg" alt="" loading="lazy"><span class="lbl"><b>${c}</b><span>${n} ${n===1?"pieza":"piezas"}</span></span></button>`;
+}).join("");
+$("#footCats").innerHTML = CATS.slice(1).map(c=>`<li><a href="#coleccion" data-cat="${c}">${c}</a></li>`).join("");
+
+/* Shop state */
+let cat = "Todo", query = "", order = "ref";
+function chips(){
+  $("#chips").innerHTML = CATS.map(c=>{
+    const n = c==="Todo" ? P.length : P.filter(p=>p.cat===c).length;
+    return `<button class="chip ${c===cat?"on":""}" role="tab" aria-selected="${c===cat}" data-chip="${c}">${c}<sup>${n}</sup></button>`;
+  }).join("");
+}
+function render(){
+  chips();
+  const q = query.trim().toLowerCase();
+  let list = P.filter(p => (cat==="Todo"||p.cat===cat) && (!q || (p.name+" "+p.brand+" "+p.cat+" "+p.color).toLowerCase().includes(q)));
+  if(order==="asc") list.sort((a,b)=>a.price-b.price||a.id-b.id);
+  if(order==="desc") list.sort((a,b)=>b.price-a.price||a.id-b.id);
+  $("#grid").innerHTML = list.length ? list.map((p,i)=>{
+    const badge = p.deal ? `<span class="badge v">Oportunidad</span>` : p.kids ? `<span class="badge">Niños</span>` : (p.sizes.length===1 && p.sizes[0]!=="Única") ? `<span class="badge">Solo talla ${p.sizes[0]}</span>` : "";
+    return `<article class="card" style="animation-delay:${Math.min(i,8)*40}ms">
+      <div class="media" data-open="${p.id}" tabindex="0" role="button" aria-label="Ver ${esc(p.name)}">
+        <img src="${img(p)}" alt="${esc(p.name)}" loading="lazy" width="640" height="640">
+        ${badge}<span class="quick">Vista rápida</span>
+      </div>
+      <div class="meta">
+        <div class="row1"><span class="brandname">${esc(p.brand)}</span><span>Ref. ${ref(p.id)}</span></div>
+        <h3 data-open="${p.id}">${esc(p.name)}</h3>
+        <p class="short">${esc(p.short)}</p>
+        <div class="sizes">${p.sizes.map(s=>`<span>${s==="Única"?"Talla única":s}</span>`).join("")}</div>
+        <div class="buy"><span class="price">${fmt(p.price)}</span>
+          <button class="add" data-add="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>Agregar</button>
+        </div>
+      </div></article>`;
+  }).join("") : `<div class="empty">No encontramos prendas con “${esc(query)}”. Prueba con otra marca o categoría.</div>`;
+}
+function setCat(c, scroll){ cat=c; render(); if(scroll) $("#coleccion").scrollIntoView({behavior:"smooth"}); }
+
+/* Bag */
+let bag = [];
+try{ bag = JSON.parse(localStorage.getItem("aura-bag")||"[]").filter(l=>P.some(p=>p.id===l.id)); }catch(e){ bag=[]; }
+const save = () => localStorage.setItem("aura-bag", JSON.stringify(bag));
+function add(id,size){
+  const p = P.find(x=>x.id===id);
+  const s = size || p.sizes[0];
+  const ex = bag.find(l=>l.id===id && l.size===s);
+  ex ? ex.qty++ : bag.push({id,size:s,qty:1});
+  save(); drawBag(); toast(`${p.name} · talla ${s==="Única"?"única":s} agregada`);
+}
+function drawBag(){
+  const n = bag.reduce((a,l)=>a+l.qty,0);
+  $("#bagCount").textContent = n;
+  const total = bag.reduce((a,l)=>a+l.qty*P.find(p=>p.id===l.id).price,0);
+  $("#bagTotal").textContent = fmt(total);
+  $("#bagFoot").style.display = n ? "" : "none";
+  $("#lines").innerHTML = n ? bag.map((l,i)=>{
+    const p = P.find(x=>x.id===l.id);
+    return `<div class="line"><img src="${img(p)}" alt="">
+      <div><b>${esc(p.name)}</b><small>Ref. ${ref(p.id)} · Talla ${l.size==="Única"?"única":l.size}</small><br>
+        <span class="qty"><button data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button><span>${l.qty}</span><button data-q="${i}" data-d="1" aria-label="Agregar uno">+</button></span></div>
+      <div><div class="lp">${fmt(p.price*l.qty)}</div><button class="rm" data-rm="${i}">Quitar</button></div></div>`;
+  }).join("") : `<div class="empty-bag"><p class="serif" style="font-size:1.5rem;color:var(--ink)">Tu pedido está vacío</p><p>Explora la colección y agrega tus favoritas.</p><br><button class="btn btn-ghost" data-close data-go>Ver colección</button></div>`;
+}
+function orderText(){
+  const lines = bag.map(l=>{const p=P.find(x=>x.id===l.id);return `• Ref. ${ref(p.id)} – ${p.name} – Talla ${l.size==="Única"?"única":l.size} – x${l.qty} – ${fmt(p.price*l.qty)}`;});
+  const total = bag.reduce((a,l)=>a+l.qty*P.find(p=>p.id===l.id).price,0);
+  return `Hola Aura Concept, quiero hacer este pedido:\n\n${lines.join("\n")}\n\nTotal: ${fmt(total)}\n\n¿Me confirman disponibilidad?`;
+}
+const openWA = text => window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`,"_blank","noopener");
+
+/* Overlays */
+let lastFocus = null;
+function openDrawer(){ lastFocus=document.activeElement; $("#drawer").classList.add("show"); $("#drawer").setAttribute("aria-hidden","false"); $("#scrim").classList.add("show"); document.body.style.overflow="hidden"; $("#drawer .x").focus(); }
+function closeAll(){
+  $("#drawer").classList.remove("show"); $("#drawer").setAttribute("aria-hidden","true");
+  $("#modal").classList.remove("show"); $("#scrim").classList.remove("show"); document.body.style.overflow="";
+  if(lastFocus) lastFocus.focus();
+}
+function openModal(id){
+  const p = P.find(x=>x.id===id); lastFocus=document.activeElement;
+  const multi = p.sizes.length>1;
+  $("#mBox").innerHTML = `
+    <button class="x" data-close aria-label="Cerrar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    <div class="pic"><img src="${img(p)}" alt="${esc(p.name)}"></div>
+    <div class="info">
+      <span class="eyebrow">${esc(p.brand)} · ${esc(p.cat)}</span>
+      <h2 id="mTitle">${esc(p.name)}</h2>
+      <span class="price">${fmt(p.price)}</span>
+      <p class="desc">${esc(p.desc)}</p>
+      <ul class="det">
+        <li><span>Referencia</span><span>${ref(p.id)}</span></li>
+        <li><span>Color</span><span>${esc(p.color)}</span></li>
+        <li><span>Tallas</span><span>${p.sizes.map(s=>s==="Única"?"Única":s).join(" · ")}${p.kids?" (niños)":""}</span></li>
+      </ul>
+      <div class="size-pick">
+        <span class="lab">${multi?"Elige tu talla":"Talla disponible"}</span>
+        <div class="opts">${p.sizes.map(s=>`<button data-size="${s}" class="${multi?"":"on"}">${s}</button>`).join("")}</div>
+        <div class="warn" id="sizeWarn">Selecciona una talla para continuar.</div>
+      </div>
+      <div class="acts">
+        <button class="btn btn-primary" data-madd="${p.id}">Agregar a mi pedido</button>
+        <button class="btn btn-wa" data-mwa="${p.id}">Pedir ahora por WhatsApp</button>
+      </div>
+    </div>`;
+  $("#modal").classList.add("show"); $("#scrim").classList.add("show"); document.body.style.overflow="hidden";
+  $("#mBox .x").focus();
+}
+const pickedSize = () => { const b=$("#mBox .size-pick button.on"); return b?b.dataset.size:null; };
+
+/* Toast */
+let tt;
+function toast(msg){ $("#toastMsg").textContent=msg; $("#toast").classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>$("#toast").classList.remove("show"),3200); }
+
+/* Events */
+document.addEventListener("click", e=>{
+  const t = e.target.closest("[data-chip],[data-cat],[data-open],[data-add],[data-close],[data-q],[data-rm],[data-size],[data-madd],[data-mwa]");
+  if(!t) return;
+  if(t.dataset.chip){ setCat(t.dataset.chip); return; }
+  if(t.dataset.cat){ e.preventDefault(); setCat(t.dataset.cat,true); return; }
+  if(t.dataset.open){ openModal(+t.dataset.open); return; }
+  if(t.dataset.add){ const p=P.find(x=>x.id===+t.dataset.add); p.sizes.length>1 ? openModal(p.id) : add(p.id); return; }
+  if(t.dataset.size){ t.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t)); $("#sizeWarn").style.display="none"; return; }
+  if(t.dataset.madd||t.dataset.mwa){
+    const id=+(t.dataset.madd||t.dataset.mwa), s=pickedSize();
+    if(!s){ $("#sizeWarn").style.display="block"; return; }
+    if(t.dataset.madd){ add(id,s); closeAll(); }
+    else { const p=P.find(x=>x.id===id); openWA(`Hola Aura Concept, me interesa:\n\n• Ref. ${ref(id)} – ${p.name} – Talla ${s==="Única"?"única":s} – ${fmt(p.price)}\n\n¿Está disponible?`); }
+    return;
+  }
+  if(t.dataset.q!==undefined){ const l=bag[+t.dataset.q]; l.qty+=+t.dataset.d; if(l.qty<1) bag.splice(+t.dataset.q,1); save(); drawBag(); return; }
+  if(t.dataset.rm!==undefined){ bag.splice(+t.dataset.rm,1); save(); drawBag(); return; }
+  if(t.hasAttribute("data-close")){ closeAll(); if(t.hasAttribute("data-go")) $("#coleccion").scrollIntoView({behavior:"smooth"}); }
+});
+document.addEventListener("keydown", e=>{
+  if(e.key==="Escape") closeAll();
+  if((e.key==="Enter"||e.key===" ") && e.target.matches("[data-open][tabindex]")){ e.preventDefault(); openModal(+e.target.dataset.open); }
+});
+$("#scrim").addEventListener("click", closeAll);
+$("#modal").addEventListener("click", e=>{ if(e.target.id==="modal") closeAll(); });
+$("#openBag").addEventListener("click", openDrawer);
+$("#toastView").addEventListener("click", ()=>{ $("#toast").classList.remove("show"); openDrawer(); });
+$("#sendOrder").addEventListener("click", ()=>{ if(bag.length) openWA(orderText()); });
+$("#q").addEventListener("input", e=>{ query=e.target.value; render(); });
+$("#sort").addEventListener("change", e=>{ order=e.target.value; render(); });
+
+render(); drawBag();
+</script>
+</body>
+</html>
