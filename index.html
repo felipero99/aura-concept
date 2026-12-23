@@ -136,6 +136,12 @@ section.block{padding:96px 0}
 .card:hover .media img{transform:scale(1.045)}
 .badge{position:absolute;left:12px;top:12px;background:var(--paper);color:var(--ink);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;padding:6px 10px;border-radius:2px}
 .badge.v{background:var(--violet);color:#fff}
+.badge.out{background:var(--ink);color:#fff}
+.card.sold .media img{filter:grayscale(.85);opacity:.62}
+.card.sold .price{color:var(--muted)}
+.add[disabled]{border-color:var(--line);color:var(--muted);cursor:not-allowed}
+.add[disabled]:hover{background:none;color:var(--muted)}
+.sold-note{display:inline-block;background:var(--ink);color:#fff;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:6px 12px;border-radius:2px;margin-top:10px}
 .quick{position:absolute;left:12px;right:12px;bottom:12px;background:rgba(252,250,245,.96);padding:12px;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-align:center;transform:translateY(130%);transition:transform .35s;border-radius:2px}
 .card:hover .quick,.card .media:focus-visible .quick{transform:none}
 .card .meta{padding-top:16px;display:flex;flex-direction:column;flex:1}
@@ -246,7 +252,9 @@ footer .f-brand b{font-family:var(--serif);font-size:1.8rem;color:#fff;font-weig
 /* ---------- Responsive ---------- */
 @media (max-width:1080px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-  nav.main{gap:22px}
+  nav.main{gap:18px}
+  nav.main a,.bag-btn{white-space:nowrap}
+  .brand small{display:none}
 }
 @media (max-width:880px){
   nav.main{display:none}
@@ -526,7 +534,7 @@ const P = [
   short:"Tono crudo con emblema Levi's en relieve. Neutra y elegante.",
   desc:"El neutro perfecto. Camiseta en tono crudo con el emblema de Levi's en relieve sobre el pecho. Limpia, elegante y lista para combinar con cualquier color.",
   color:"Beige / crudo"},
- {id:10, cat:"Camisetas", brand:"Levi's", name:"Camiseta Levi's azul índigo", price:100000, sizes:ALL,
+ {id:10, cat:"Camisetas", brand:"Levi's", name:"Camiseta Levi's azul índigo", price:100000, sizes:ALL, soldOut:true,
   short:"Azul índigo con el clásico logo oval de Levi's al pecho.",
   desc:"El clásico de la marca. Camiseta azul índigo con el logo oval de Levi's en el pecho. Corte cómodo para el día a día, que nunca pasa de moda.",
   color:"Azul índigo"},
@@ -542,7 +550,7 @@ const P = [
   short:"Naranja con cuello gris y tecnología Dri-FIT que ayuda a mantenerte seco.",
   desc:"Rendimiento con estilo. Polo Nike en naranja intenso con cuello gris y tecnología Dri-FIT, que ayuda a alejar la humedad del cuerpo. Ideal para golf, tenis o un look casual con energía.",
   color:"Naranja"},
- {id:14, cat:"Chaquetas", brand:"Levi's", name:"Chaleco acolchado Levi's", price:400000, sizes:["XS"],
+ {id:14, cat:"Chaquetas", brand:"Levi's", name:"Chaleco acolchado Levi's", price:450000, sizes:["XS"], soldOut:true,
   short:"Denim claro acolchado, cuello alto y costuras estilo western.",
   desc:"Abrigo sin peso. Chaleco acolchado en azul denim claro, con cuello alto, cierre frontal y costuras estilo western. Suma estilo a un suéter o a una camisa de manga larga.",
   color:"Azul denim claro"},
@@ -610,8 +618,8 @@ function render(){
   if(order==="asc") list.sort((a,b)=>a.price-b.price||a.id-b.id);
   if(order==="desc") list.sort((a,b)=>b.price-a.price||a.id-b.id);
   $("#grid").innerHTML = list.length ? list.map((p,i)=>{
-    const badge = p.deal ? `<span class="badge v">Oportunidad</span>` : p.kids ? `<span class="badge">Niños</span>` : (p.sizes.length===1 && p.sizes[0]!=="Única") ? `<span class="badge">Solo talla ${p.sizes[0]}</span>` : "";
-    return `<article class="card" style="animation-delay:${Math.min(i,8)*40}ms">
+    const badge = p.soldOut ? `<span class="badge out">Agotado</span>` : p.deal ? `<span class="badge v">Oportunidad</span>` : p.kids ? `<span class="badge">Niños</span>` : (p.sizes.length===1 && p.sizes[0]!=="Única") ? `<span class="badge">Solo talla ${p.sizes[0]}</span>` : "";
+    return `<article class="card${p.soldOut?" sold":""}" style="animation-delay:${Math.min(i,8)*40}ms">
       <div class="media" data-open="${p.id}" tabindex="0" role="button" aria-label="Ver ${esc(p.name)}">
         <img src="${img(p)}" alt="${esc(p.name)}" loading="lazy" width="640" height="640">
         ${badge}<span class="quick">Vista rápida</span>
@@ -622,7 +630,7 @@ function render(){
         <p class="short">${esc(p.short)}</p>
         <div class="sizes">${p.sizes.map(s=>`<span>${s==="Única"?"Talla única":s}</span>`).join("")}</div>
         <div class="buy"><span class="price">${fmt(p.price)}</span>
-          <button class="add" data-add="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>Agregar</button>
+          ${p.soldOut ? `<button class="add" disabled aria-disabled="true">Agotado</button>` : `<button class="add" data-add="${p.id}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg>Agregar</button>`}
         </div>
       </div></article>`;
   }).join("") : `<div class="empty">No encontramos prendas con “${esc(query)}”. Prueba con otra marca o categoría.</div>`;
@@ -631,10 +639,11 @@ function setCat(c, scroll){ cat=c; render(); if(scroll) $("#coleccion").scrollIn
 
 /* Bag */
 let bag = [];
-try{ bag = JSON.parse(localStorage.getItem("aura-bag")||"[]").filter(l=>P.some(p=>p.id===l.id)); }catch(e){ bag=[]; }
+try{ bag = JSON.parse(localStorage.getItem("aura-bag")||"[]").filter(l=>P.some(p=>p.id===l.id && !p.soldOut)); }catch(e){ bag=[]; }
 const save = () => localStorage.setItem("aura-bag", JSON.stringify(bag));
 function add(id,size){
   const p = P.find(x=>x.id===id);
+  if(p.soldOut) return;
   const s = size || p.sizes[0];
   const ex = bag.find(l=>l.id===id && l.size===s);
   ex ? ex.qty++ : bag.push({id,size:s,qty:1});
@@ -678,21 +687,21 @@ function openModal(id){
     <div class="info">
       <span class="eyebrow">${esc(p.brand)} · ${esc(p.cat)}</span>
       <h2 id="mTitle">${esc(p.name)}</h2>
-      <span class="price">${fmt(p.price)}</span>
+      <span class="price">${fmt(p.price)}</span>${p.soldOut?`<br><span class="sold-note">Agotado</span>`:""}
       <p class="desc">${esc(p.desc)}</p>
       <ul class="det">
         <li><span>Referencia</span><span>${ref(p.id)}</span></li>
         <li><span>Color</span><span>${esc(p.color)}</span></li>
         <li><span>Tallas</span><span>${p.sizes.map(s=>s==="Única"?"Única":s).join(" · ")}${p.kids?" (niños)":""}</span></li>
       </ul>
-      <div class="size-pick">
+      ${p.soldOut ? "" : `<div class="size-pick">
         <span class="lab">${multi?"Elige tu talla":"Talla disponible"}</span>
         <div class="opts">${p.sizes.map(s=>`<button data-size="${s}" class="${multi?"":"on"}">${s}</button>`).join("")}</div>
         <div class="warn" id="sizeWarn">Selecciona una talla para continuar.</div>
-      </div>
+      </div>`}
       <div class="acts">
-        <button class="btn btn-primary" data-madd="${p.id}">Agregar a mi pedido</button>
-        <button class="btn btn-wa" data-mwa="${p.id}">Pedir ahora por WhatsApp</button>
+        ${p.soldOut ? `<button class="btn btn-wa" data-mwa="${p.id}">Avísame si vuelve a llegar</button>` : `<button class="btn btn-primary" data-madd="${p.id}">Agregar a mi pedido</button>
+        <button class="btn btn-wa" data-mwa="${p.id}">Pedir ahora por WhatsApp</button>`}
       </div>
     </div>`;
   $("#modal").classList.add("show"); $("#scrim").classList.add("show"); document.body.style.overflow="hidden";
@@ -715,6 +724,8 @@ document.addEventListener("click", e=>{
   if(t.dataset.size){ t.parentElement.querySelectorAll("button").forEach(b=>b.classList.toggle("on",b===t)); $("#sizeWarn").style.display="none"; return; }
   if(t.dataset.madd||t.dataset.mwa){
     const id=+(t.dataset.madd||t.dataset.mwa), s=pickedSize();
+    const sp=P.find(x=>x.id===id);
+    if(sp.soldOut){ openWA(`Hola Aura Concept, vi que el ${sp.name} (Ref. ${ref(id)}) está agotado. ¿Me avisan si vuelve a llegar?`); return; }
     if(!s){ $("#sizeWarn").style.display="block"; return; }
     if(t.dataset.madd){ add(id,s); closeAll(); }
     else { const p=P.find(x=>x.id===id); openWA(`Hola Aura Concept, me interesa:\n\n• Ref. ${ref(id)} – ${p.name} – Talla ${s==="Única"?"única":s} – ${fmt(p.price)}\n\n¿Está disponible?`); }
